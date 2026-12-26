@@ -1,63 +1,60 @@
-# 🚀 Platypus Configuratiegids — Ghostty App Launcher
+# 🚀 Platypus Configuration Guide — Ghostty App Launcher
 
-Met **Platypus** verpak je een Python-script tot een volwaardige macOS-applicatie (`.app`). Om ervoor te zorgen dat **Ghostty** direct opstart zonder extra zwarte schermpjes of dubbel icoontje in je Dock, moet je de instellingen precies zoals hieronder configureren.
+With **Platypus**, you can wrap a Python script into a native macOS application (`.app`). To ensure **Ghostty** launches directly without extra black output windows or lingering background processes, configure the settings exactly as shown below.
 
 ---
 
-## 🖥️ Visueel overzicht van het Platypus-scherm
+## 🖥️ Visual Overview of the Platypus Window
 
-Stel het hoofdvenster van Platypus exact zo in:
+Set up the main Platypus window as follows:
 
-> ### 🖼️ Platypus Hoofdscherm
+> ### 🖼️ Platypus Main Window
+> * **App Name:** `Calctool-cli`
+> * **Script Type:** `Python` ▾ (`/usr/bin/python3`)
+> * **Script Path:** `/path/to/your_script.py`
+> * **Interface:** `None` ▾
 >
-> - **App Name:** `Calctool-cli`
-> - **Script Type:** `Python` ▾ (`/usr/bin/python3`)
-> - **Script Path:** `/pad/naar/jouw_script.py`
-> - **Interface:** `None` ▾
->
-> **Opties:**
->
-> - [ ] Accept dropped items
-> - [ ] Remain running after execution
-> - [ ] Run with root privileges
-> - [ ] Run in background
+> **Options:**
+> * [ ] Accept dropped items
+> * [ ] Remain running after execution
+> * [ ] Run with root privileges
+> * [ ] Run in background
 >
 > **[ Create App ]**
 
 ---
 
-## ⚙️ Uitleg per instelling
+## ⚙️ Setting Breakdown
 
-### 1. Basisgegevens & Interface
-
-- **App Name (`Calctool-cli`)**  
-  De naam zoals je de app terugvindt in Spotlight (`Cmd + Spatie`) en je map _Apps_.
-- **Script Type (`Python` — `/usr/bin/python3`)**  
-  Vertelt macOS welke interpreter het script moet uitvoeren. Gebruik je een eigen Python-versie via Homebrew, vul dan `/opt/homebrew/bin/python3` in.
-- **Script Path**  
-  Klik op **Select Script** (of sleep je `.py`-bestand in het venster) om het juiste bestand te koppelen.
-- **Interface (`None`)** _(Cruciaal!)_  
-  Staat standaard op `Text Window`. Door dit op **`None`** te zetten, voorkom je dat Platypus naast Ghostty een eigen, leeg zwart consolevenster opent.
-- **App Icon** _(Optioneel)_  
-  Sleep een `.icns`-bestand of `.png`-afbeelding op het icoonvakje linksboven om je app een herkenbaar uiterlijk te geven.
-
----
-
-### 2. De vier selectievakjes (Opties)
-
-| Optie                              | Status | Waarom deze keuze?                                                                     |
-| :--------------------------------- | :----: | :------------------------------------------------------------------------------------- |
-| **Accept dropped items**           | ❌ Uit | De app hoeft geen bestanden via drag-and-drop te ontvangen.                            |
-| **Remain running after execution** | ❌ Uit | **Belangrijk:** zorgt dat de launcher-app direct zichzelf afsluit zodra Ghostty stopt. |
-| **Run with root privileges**       | ❌ Uit | Beheerdersrechten zijn niet nodig en zouden elke keer om je wachtwoord vragen.         |
-| **Run in background**              | ❌ Uit | Staat uit volgens jouw voorkeur; de launcher sluit direct af zodra Ghostty opent.      |
+### 1. Basic Details & Interface
+* **App Name (`Calctool-cli`)**  
+  The name displayed in Spotlight (`Cmd + Space`) and your *Applications* folder.
+* **Script Type (`Python` — `/usr/bin/python3`)**  
+  Tells macOS which interpreter should execute the script. If you use a Homebrew-installed Python version, set this path to `/opt/homebrew/bin/python3`.
+* **Script Path**  
+  Click **Select Script** (or drag and drop your `.py` file into the window) to link your launcher script.
+* **Interface (`None`)** *(Crucial!)*  
+  Defaults to `Text Window`. Setting this to **`None`** prevents Platypus from opening a separate, empty black console window alongside Ghostty.
+* **App Icon** *(Optional)*  
+  Drag an `.icns` file or `.png` image onto the icon box in the top-left corner to give your app a custom look.
 
 ---
 
-## 📦 App bouwen & opslaan
+### 2. The Four Checkboxes (Options)
 
-1. Klik rechtsonder op de knop **Create App**.
-2. Navigeer naar je map **Apps** (`/Applications`).
-3. Klik op **Save** (kies **Replace** als je een eerdere versie bijwerkt).
+| Option | Status | Why this setting? |
+| :--- | :---: | :--- |
+| **Accept dropped items** | ❌ Off | The app does not need to receive files via drag-and-drop. |
+| **Remain running after execution** | ❌ Off | **Important:** ensures the launcher app exits immediately once Ghostty closes. |
+| **Run with root privileges** | ❌ Off | Administrator permissions are not needed and would trigger a password prompt on every launch. |
+| **Run in background** | ❌ Off | Kept unchecked per your preference; the launcher exits automatically right after Ghostty closes. |
 
-> **💡 Tip bij wijzigingen:** Pas je later iets aan in je `.py`-bestand? Klik dan in Platypus opnieuw op **Create App** om de wijziging in je `.app` te verwerken (tenzij je tijdens het opslaan de optie _Create symbolic link to script_ hebt aangevinkt).
+---
+
+## 📦 Building & Saving the App
+
+1. Click the **Create App** button in the bottom-right corner.
+2. Navigate to your **Applications** folder (`/Applications`).
+3. Click **Save** (choose **Replace** if you are updating an existing version).
+
+> **💡 Tip for future edits:** If you modify your `.py` script later, open Platypus and click **Create App** again to rebuild the `.app` with your changes (unless you checked *Create symbolic link to script* when saving).
